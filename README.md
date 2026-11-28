@@ -29,7 +29,7 @@
 ---
 
 <p align="center">
-  <img src="assets/crucible-cage-architecture.svg" alt="Crucible Cage Architecture" width="100%">
+  <img src="assets/crucible-cage-architecture.png" alt="Crucible Cage Architecture" width="100%">
 </p>
 
 ---
