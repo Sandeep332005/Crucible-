@@ -2,10 +2,11 @@
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/MCP-Model_Context_Protocol-blueviolet?style=for-the-badge" alt="MCP">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
+  <br>
   <img src="https://img.shields.io/badge/Cage%20Parity-100.0%25-00e5ff?style=for-the-badge" alt="Cage Parity">
   <img src="https://img.shields.io/badge/Tests-66%20Passed-10b981?style=for-the-badge" alt="Tests">
   <img src="https://img.shields.io/badge/Hallucinations-0.0%25-success?style=for-the-badge" alt="Hallucinations">
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
 </p>
 
 <h1 align="center">Crucible</h1>

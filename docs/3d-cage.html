@@ -292,7 +292,7 @@
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.set(0, 18, 34);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -778,6 +778,10 @@
 
     if (urlParams.has("time")) {
       const fixedTime = parseFloat(urlParams.get("time"));
+      renderer.setSize(1080, 520);
+      camera.aspect = 1080 / 520;
+      camera.updateProjectionMatrix();
+
       updateSceneAt(fixedTime, 0.033);
       // Subtle 3D isometric parallax swing
       const swingAngle = Math.sin(fixedTime * Math.PI * 2 / 3.0) * 0.18;
@@ -786,6 +790,13 @@
       camera.position.y = 18 + Math.cos(fixedTime * Math.PI * 2 / 3.0) * 1.5;
       camera.lookAt(0, 1.5, 0);
       renderer.render(scene, camera);
+
+      // Export frame directly via dataURL for headless capture
+      const dataUrl = renderer.domElement.toDataURL("image/png");
+      const holder = document.createElement("div");
+      holder.id = "frame-data";
+      holder.innerText = dataUrl;
+      document.body.appendChild(holder);
     } else {
       let clock = new THREE.Clock();
       function animate() {
