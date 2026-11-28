@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crucible 3D Cage Explorer • Deterministic Verification Engine</title>
+  <title>Crucible 3D Cage Explorer • Interactive Verification Laboratory</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,7 +12,7 @@
       user-select: none;
     }
     body {
-      background: #050811;
+      background: #040711;
       color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
       overflow: hidden;
@@ -27,8 +27,8 @@
       height: 100%;
       z-index: 1;
     }
-    /* Header Overlay */
-    .header-bar {
+    /* Top Telemetry & Control Bar */
+    .top-bar {
       position: absolute;
       top: 16px;
       left: 20px;
@@ -39,14 +39,17 @@
       z-index: 10;
       pointer-events: none;
     }
-    .brand-box {
+    .brand-glass {
       pointer-events: auto;
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(0, 229, 255, 0.25);
-      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 14px;
       padding: 12px 20px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
     .brand-title {
       font-size: 18px;
@@ -55,29 +58,30 @@
       background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 50%, #a855f7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
-    .brand-tag {
+    .telemetry-pill {
       font-size: 11px;
-      color: #94a3b8;
-      margin-top: 4px;
       font-family: monospace;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-weight: 700;
     }
-    .controls-nav {
+    .top-actions {
       pointer-events: auto;
       display: flex;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       padding: 6px;
     }
     .btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #cbd5e1;
       padding: 8px 14px;
       border-radius: 8px;
@@ -90,17 +94,38 @@
       gap: 6px;
     }
     .btn:hover {
-      background: rgba(0, 229, 255, 0.15);
+      background: rgba(0, 229, 255, 0.18);
       color: #00e5ff;
-      border-color: rgba(0, 229, 255, 0.4);
+      border-color: rgba(0, 229, 255, 0.45);
     }
     .btn.active {
       background: rgba(0, 229, 255, 0.25);
       color: #00e5ff;
       border-color: #00e5ff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.3);
     }
-    /* Stage Quick Navigation */
-    .stage-selector {
+    .btn-sim-valid {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+    .btn-sim-valid:hover {
+      background: rgba(16, 185, 129, 0.3);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .btn-sim-noise {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+    }
+    .btn-sim-noise:hover {
+      background: rgba(245, 158, 11, 0.3);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    /* Bottom Navigation Bar */
+    .stage-nav {
       position: absolute;
       bottom: 24px;
       left: 50%;
@@ -108,12 +133,12 @@
       display: flex;
       gap: 8px;
       background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(0, 229, 255, 0.2);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 229, 255, 0.25);
       border-radius: 16px;
       padding: 8px;
       z-index: 10;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
     }
     .stage-btn {
       background: transparent;
@@ -128,7 +153,7 @@
     }
     .stage-btn:hover {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.08);
     }
     .stage-btn.active {
       background: rgba(0, 229, 255, 0.2);
@@ -141,20 +166,15 @@
       position: absolute;
       right: 20px;
       top: 85px;
-      width: 340px;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      border-radius: 14px;
-      padding: 20px;
+      width: 360px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 16px;
+      padding: 22px;
       z-index: 10;
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-    }
-    .inspector-panel.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(20px);
     }
     .inspector-badge {
       display: inline-block;
@@ -170,7 +190,7 @@
       text-transform: uppercase;
     }
     .inspector-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 6px;
@@ -179,34 +199,35 @@
       font-family: monospace;
       font-size: 12px;
       color: #38bdf8;
-      background: rgba(0, 0, 0, 0.4);
-      padding: 8px 10px;
-      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 9px 12px;
+      border-radius: 8px;
       border-left: 3px solid #00e5ff;
       margin-bottom: 14px;
     }
     .inspector-desc {
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: #cbd5e1;
       margin-bottom: 16px;
     }
     .inspector-stats {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 12px;
+      padding-top: 14px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
     .stat-item {
-      background: rgba(0, 0, 0, 0.25);
-      padding: 8px;
-      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 8px;
     }
     .stat-k {
       font-size: 10px;
       color: #94a3b8;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
     .stat-v {
       font-size: 14px;
@@ -214,10 +235,36 @@
       color: #10b981;
       margin-top: 2px;
     }
-    /* Tooltip Helper */
+    /* Simulation Notification Banner */
+    .sim-banner {
+      position: absolute;
+      top: 85px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      padding: 10px 24px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .sim-banner.active {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
     .hint-bar {
       position: absolute;
-      bottom: 78px;
+      bottom: 80px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 11px;
@@ -233,26 +280,34 @@
 <body>
   <div id="webgl-canvas"></div>
 
-  <!-- Header Overlay -->
-  <div class="header-bar">
-    <div class="brand-box">
-      <div class="brand-title">
-        <span>CRUCIBLE</span>
-        <span style="font-size: 12px; font-weight: 600; color: #94a3b8;">&bull; 3D CAGE</span>
-      </div>
-      <div class="brand-tag">Deterministic AI Security Verification Engine (100% Parity)</div>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="brand-glass">
+      <div class="brand-title">CRUCIBLE 3D CAGE</div>
+      <div class="telemetry-pill">CAGE PARITY: 100.0%</div>
+      <div class="telemetry-pill" style="background:rgba(0,229,255,0.15);color:#00e5ff;border-color:rgba(0,229,255,0.3);">HALLUCINATION: 0.0%</div>
     </div>
-    <div class="controls-nav">
+    <div class="top-actions">
+      <button class="btn btn-sim-valid" id="btn-sim-valid">&#9658; Simulate Valid Exploit</button>
+      <button class="btn btn-sim-noise" id="btn-sim-noise">&#9658; Simulate Noise Claim</button>
+      <button class="btn" id="btn-tour">&#127916; Guided Tour</button>
       <button class="btn active" id="btn-auto-rotate">&#8635; Auto Orbit</button>
-      <button class="btn" id="btn-reset-cam">&#9974; Isometric View</button>
+      <button class="btn" id="btn-view-blueprint">&#9635; Blueprint</button>
+      <button class="btn" id="btn-reset-cam">&#9974; Iso View</button>
       <a href="index.html" class="btn" style="text-decoration:none;">&larr; Benchmark</a>
     </div>
   </div>
 
-  <!-- Stage Quick Switcher -->
-  <div class="stage-selector">
+  <!-- Simulation Status Banner -->
+  <div class="sim-banner" id="sim-banner">
+    <span id="sim-status-dot" style="width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981;"></span>
+    <span id="sim-status-text">Simulating packet traversal...</span>
+  </div>
+
+  <!-- Bottom Stage Navigation -->
+  <div class="stage-nav">
     <button class="stage-btn active" data-stage="overview">All Stages</button>
-    <button class="stage-btn" data-stage="0">0: Agent</button>
+    <button class="stage-btn" data-stage="0">0: Agent Origin</button>
     <button class="stage-btn" data-stage="1">1: Scope Gate</button>
     <button class="stage-btn" data-stage="2">2: 143 Noise</button>
     <button class="stage-btn" data-stage="3">3: Triad Rig</button>
@@ -265,9 +320,9 @@
   <div class="inspector-panel" id="inspector">
     <div class="inspector-badge" id="insp-badge">Stage 3 &bull; Core Engine</div>
     <div class="inspector-title" id="insp-title">3-Legged Triad Rig</div>
-    <div class="inspector-formula" id="insp-formula">f_triad(P, N, T) &rarr; {CONFIRMED, DISPROVEN, UNRESOLVED}</div>
+    <div class="inspector-formula" id="insp-formula">f_triad(P, N, T) &amp; f_origin(H)</div>
     <div class="inspector-desc" id="insp-desc">
-      Differential verification harness. Evaluates positive control (canary marker), negative baseline, and test exploit simultaneously across the trust boundary. Integrates Dual Origin checks to defeat superficial edge/WAF blocks.
+      Differential verification harness. Evaluates positive canary control (P), negative baseline (N), and test exploit (T) simultaneously. Incorporates the Dual Origin check to assert that requests genuinely touched origin backend logic before allowing DISPROVEN.
     </div>
     <div class="inspector-stats">
       <div class="stat-item">
@@ -275,8 +330,8 @@
         <div class="stat-v" id="insp-stat1">100.0%</div>
       </div>
       <div class="stat-item">
-        <div class="stat-k">Hallucination</div>
-        <div class="stat-v" style="color:#00e5ff;" id="insp-stat2">0.0%</div>
+        <div class="stat-k">False Positives</div>
+        <div class="stat-v" style="color:#00e5ff;" id="insp-stat2">0.0% (Proven)</div>
       </div>
     </div>
   </div>
@@ -287,12 +342,17 @@
     // -------------------------------------------------------------
     const canvasContainer = document.getElementById("webgl-canvas");
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050811, 0.018);
+    scene.fog = new THREE.FogExp2(0x040711, 0.016);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 18, 34);
+    camera.position.set(0, 18, 36);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      preserveDrawingBuffer: true,
+      powerPreference: "high-performance"
+    });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -301,64 +361,86 @@
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
-    controls.maxPolarAngle = Math.PI / 2.05; // Prevent camera going below floor
+    controls.maxPolarAngle = Math.PI / 2.05;
     controls.minDistance = 8;
-    controls.maxDistance = 75;
-    controls.target.set(0, 1.5, 0);
+    controls.maxDistance = 85;
+    controls.target.set(0, 1.8, 0);
 
     // -------------------------------------------------------------
-    // Lighting & Environment
+    // Lighting
     // -------------------------------------------------------------
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0x38bdf8, 1.2);
-    dirLight.position.set(20, 40, 20);
+    const dirLight = new THREE.DirectionalLight(0x38bdf8, 1.3);
+    dirLight.position.set(20, 45, 20);
     dirLight.castShadow = true;
     scene.add(dirLight);
 
-    const purpleLight = new THREE.PointLight(0xa855f7, 2.5, 30);
-    purpleLight.position.set(-16, 5, 4);
-    scene.add(purpleLight);
+    const pLight0 = new THREE.PointLight(0xa855f7, 2.5, 30);
+    pLight0.position.set(-18, 5, 4);
+    scene.add(pLight0);
 
-    const cyanLight = new THREE.PointLight(0x00e5ff, 3.0, 35);
-    cyanLight.position.set(8, 6, 4);
-    scene.add(cyanLight);
+    const pLight1 = new THREE.PointLight(0x38bdf8, 2.5, 30);
+    pLight1.position.set(-9, 5, 4);
+    scene.add(pLight1);
 
-    const greenLight = new THREE.PointLight(0x10b981, 2.5, 30);
-    greenLight.position.set(16, 5, 4);
-    scene.add(greenLight);
+    const pLight2 = new THREE.PointLight(0xf59e0b, 2.5, 30);
+    pLight2.position.set(0, 5, 4);
+    scene.add(pLight2);
 
-    // Ground Grid
-    const gridHelper = new THREE.GridHelper(70, 70, 0x00e5ff, 0x1e293b);
+    const pLight3 = new THREE.PointLight(0x00e5ff, 3.2, 35);
+    pLight3.position.set(9, 6, 4);
+    scene.add(pLight3);
+
+    const pLight4 = new THREE.PointLight(0x10b981, 2.8, 30);
+    pLight4.position.set(18, 5, 4);
+    scene.add(pLight4);
+
+    // Ground Coordinate Grid
+    const gridHelper = new THREE.GridHelper(80, 80, 0x00e5ff, 0x1e293b);
     gridHelper.position.y = -2;
-    gridHelper.material.opacity = 0.25;
+    gridHelper.material.opacity = 0.28;
     gridHelper.material.transparent = true;
     scene.add(gridHelper);
 
+    // Starfield Background Dust
+    const starGeo = new THREE.BufferGeometry();
+    const starCount = 350;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount * 3; i += 3) {
+      starPos[i] = (Math.random() - 0.5) * 120;
+      starPos[i + 1] = Math.random() * 40 - 5;
+      starPos[i + 2] = (Math.random() - 0.5) * 120;
+    }
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.35, transparent: true, opacity: 0.6 });
+    const starfield = new THREE.Points(starGeo, starMat);
+    scene.add(starfield);
+
     // -------------------------------------------------------------
-    // Stage Data & Configurations
+    // Stage Specifications
     // -------------------------------------------------------------
     const stageData = [
       {
         id: 0,
-        x: -16,
+        x: -18,
         color: 0xa855f7,
         badge: "Stage 0 • Hypothesis Origin",
         title: "AI Security Agent",
         formula: "Hypothesis (u, C, T) ~78% False Positives",
-        desc: "Autonomous LLM pentesting agent producing candidate exploit claims. Without The Cage, roughly 14 out of 18 claims are hallucinations (unreachable parameters, out-of-scope hosts, cosmetic flags).",
+        desc: "Autonomous LLM pentesting agent producing candidate exploit claims. Without The Cage, roughly 14 out of 18 claims are hallucinations (unreachable endpoints, out-of-scope targets, informational noise).",
         stat1: "Claim Volume: High",
         stat2: "Raw Precision: ~22%"
       },
       {
         id: 1,
-        x: -8,
+        x: -9,
         color: 0x38bdf8,
         badge: "Stage 1 • Egress Boundary",
         title: "Regex Scope Gate",
         formula: "f_scope(u) → {Allowed, Denied}",
-        desc: "Compiled Rust regex gate enforcing strict host allowlists. Executes before DNS resolution to prevent SSRF against AWS metadata (169.254.169.254) and internal private subnets.",
+        desc: "Compiled Rust regex gate enforcing strict host allowlists. Executes before DNS resolution to prevent SSRF against AWS metadata (169.254.169.254), link-local addresses, and unauthorized corporate subnets.",
         stat1: "Violations: 0",
         stat2: "Egress: Sandboxed"
       },
@@ -375,18 +457,18 @@
       },
       {
         id: 3,
-        x: 8,
+        x: 9,
         color: 0x00e5ff,
         badge: "Stage 3 • Core Engine",
         title: "3-Legged Triad Rig",
         formula: "f_triad(P, N, T) & f_origin(H)",
-        desc: "Differential verification harness. Evaluates Positive canary control, Negative control, and Test exploit across boundaries. Asserts Dual Origin reachability before allowing DISPROVEN.",
+        desc: "Differential verification harness. Evaluates Positive canary control, Negative baseline, and Test exploit across boundaries. Asserts Dual Origin reachability before concluding DISPROVEN.",
         stat1: "Precision: 100.0%",
         stat2: "Hallucination: 0.0%"
       },
       {
         id: 4,
-        x: 16,
+        x: 18,
         color: 0x10b981,
         badge: "Stage 4 • Cryptographic Proof",
         title: "Proof Chain Vault",
@@ -399,14 +481,14 @@
 
     const stageNodes = [];
 
-    // Helper: Create Text Canvas Sprite
+    // Billboarding Text Canvas Sprite Helper
     function createLabelSprite(text, subtext, colorHex) {
       const canvas = document.createElement("canvas");
       canvas.width = 512;
       canvas.height = 160;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
       ctx.roundRect(10, 10, 492, 140, 20);
       ctx.fill();
       ctx.strokeStyle = colorHex;
@@ -414,7 +496,7 @@
       ctx.stroke();
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 34px -apple-system, sans-serif";
+      ctx.font = "bold 34px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(text, 256, 68);
 
@@ -425,7 +507,7 @@
       const texture = new THREE.CanvasTexture(canvas);
       const mat = new THREE.SpriteMaterial({ map: texture, transparent: true });
       const sprite = new THREE.Sprite(mat);
-      sprite.scale.set(4.5, 1.4, 1);
+      sprite.scale.set(4.8, 1.5, 1);
       return sprite;
     }
 
@@ -437,141 +519,153 @@
       group.position.x = st.x;
       group.userData = st;
 
-      // Platform Base (Translucent Glass Slab)
-      const slabGeo = new THREE.BoxGeometry(5.2, 0.6, 5.2);
+      // Volumetric Glass Platform Base
+      const slabGeo = new THREE.BoxGeometry(5.6, 0.7, 5.6);
       const slabMat = new THREE.MeshPhysicalMaterial({
         color: st.color,
-        metalness: 0.2,
-        roughness: 0.2,
-        transmission: 0.7,
+        metalness: 0.25,
+        roughness: 0.15,
+        transmission: 0.75,
         transparent: true,
-        opacity: 0.85,
-        reflectivity: 0.9,
+        opacity: 0.88,
+        reflectivity: 0.95,
         clearcoat: 1.0,
       });
       const slab = new THREE.Mesh(slabGeo, slabMat);
       slab.receiveShadow = true;
       group.add(slab);
 
-      // Neon Platform Border
+      // Glowing Platform Edge
       const edges = new THREE.EdgesGeometry(slabGeo);
       const lineMat = new THREE.LineBasicMaterial({ color: st.color, linewidth: 2 });
       const wire = new THREE.LineSegments(edges, lineMat);
       group.add(wire);
 
-      // Specific Assembly per Stage
+      // Stage Specific Geometry
       if (st.id === 0) {
-        // Stage 0: AI Agent icosahedron
-        const icoGeo = new THREE.IcosahedronGeometry(1.4, 1);
+        // Stage 0: AI Agent Pulsing Core
+        const icoGeo = new THREE.IcosahedronGeometry(1.5, 1);
         const icoMat = new THREE.MeshStandardMaterial({
           color: 0xa855f7,
           wireframe: true,
           emissive: 0x7c3aed,
-          emissiveIntensity: 0.5
+          emissiveIntensity: 0.6
         });
         const ico = new THREE.Mesh(icoGeo, icoMat);
-        ico.position.y = 2.2;
+        ico.position.y = 2.4;
         group.add(ico);
         group.userData.rotor = ico;
 
-        // Inner glowing core
-        const coreGeo = new THREE.SphereGeometry(0.7, 16, 16);
+        const coreGeo = new THREE.SphereGeometry(0.8, 24, 24);
         const coreMat = new THREE.MeshBasicMaterial({ color: 0xd8b4fe });
         const core = new THREE.Mesh(coreGeo, coreMat);
-        core.position.y = 2.2;
+        core.position.y = 2.4;
         group.add(core);
+        group.userData.core = core;
 
         const lbl = createLabelSprite("AI AGENT", "Hypothesis Origin", "#a855f7");
-        lbl.position.y = 4.6;
+        lbl.position.y = 4.8;
         group.add(lbl);
 
       } else if (st.id === 1) {
         // Stage 1: Laser Scope Barrier
         const laserGroup = new THREE.Group();
-        for (let i = -2; i <= 2; i += 0.8) {
-          const beamGeo = new THREE.CylinderGeometry(0.04, 0.04, 3.2, 8);
+        for (let i = -2.2; i <= 2.2; i += 0.7) {
+          const beamGeo = new THREE.CylinderGeometry(0.04, 0.04, 3.4, 8);
           const beamMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
           const beam = new THREE.Mesh(beamGeo, beamMat);
-          beam.position.set(i, 1.8, 0);
+          beam.position.set(i, 2.0, 0);
           laserGroup.add(beam);
         }
         group.add(laserGroup);
         group.userData.lasers = laserGroup;
 
         const lbl = createLabelSprite("SCOPE GATE", "f_scope(u) ∈ {0,1}", "#38bdf8");
-        lbl.position.y = 4.6;
+        lbl.position.y = 4.8;
         group.add(lbl);
 
       } else if (st.id === 2) {
-        // Stage 2: 143 Noise Filter Grate & Funnel
-        const ringGeo = new THREE.TorusGeometry(1.5, 0.08, 16, 32);
+        // Stage 2: 143 Noise Filter Grate & Chute
+        const ringGeo = new THREE.TorusGeometry(1.6, 0.08, 16, 32);
         const ringMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, wireframe: true });
         const ring = new THREE.Mesh(ringGeo, ringMat);
         ring.rotation.x = Math.PI / 2;
-        ring.position.y = 1.8;
+        ring.position.y = 2.0;
         group.add(ring);
         group.userData.ring = ring;
 
-        const funnelGeo = new THREE.ConeGeometry(1.2, 1.8, 4, 1, true);
-        const funnelMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true, transparent: true, opacity: 0.4 });
+        const funnelGeo = new THREE.ConeGeometry(1.4, 2.0, 8, 1, true);
+        const funnelMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true, transparent: true, opacity: 0.5 });
         const funnel = new THREE.Mesh(funnelGeo, funnelMat);
         funnel.rotation.x = Math.PI;
-        funnel.position.y = 1.4;
+        funnel.position.y = 1.3;
         group.add(funnel);
 
         const lbl = createLabelSprite("143 NOISE GATE", "f_noise(C) Catalog", "#f59e0b");
-        lbl.position.y = 4.6;
+        lbl.position.y = 4.8;
         group.add(lbl);
 
       } else if (st.id === 3) {
-        // Stage 3: Triad Pedestal with 3 Sub-Nodes (P, N, T)
+        // Stage 3: Triad Rig Pedestal + Sub-Pods (P, N, T) + Dual Origin Torus
         const subNodes = new THREE.Group();
         const colors = [0x10b981, 0xf59e0b, 0xa855f7];
-        const tags = ["P", "N", "T"];
         for (let i = 0; i < 3; i++) {
           const angle = (i * Math.PI * 2) / 3;
-          const cylGeo = new THREE.CylinderGeometry(0.4, 0.4, 1.2, 16);
-          const cylMat = new THREE.MeshStandardMaterial({ color: colors[i], emissive: colors[i], emissiveIntensity: 0.4 });
+          const cylGeo = new THREE.CylinderGeometry(0.45, 0.45, 1.4, 16);
+          const cylMat = new THREE.MeshStandardMaterial({ color: colors[i], emissive: colors[i], emissiveIntensity: 0.5 });
           const cyl = new THREE.Mesh(cylGeo, cylMat);
-          cyl.position.set(Math.cos(angle) * 1.4, 1.4, Math.sin(angle) * 1.4);
+          cyl.position.set(Math.cos(angle) * 1.5, 1.6, Math.sin(angle) * 1.5);
           subNodes.add(cyl);
         }
         group.add(subNodes);
         group.userData.triadSubs = subNodes;
 
-        // Outer WAF detection ring
-        const wafRingGeo = new THREE.TorusGeometry(2.1, 0.05, 8, 48);
+        // Outer WAF Detection Ring
+        const wafRingGeo = new THREE.TorusGeometry(2.3, 0.06, 8, 48);
         const wafRingMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
         const wafRing = new THREE.Mesh(wafRingGeo, wafRingMat);
         wafRing.rotation.x = Math.PI / 2;
-        wafRing.position.y = 0.6;
+        wafRing.position.y = 0.7;
         group.add(wafRing);
         group.userData.wafRing = wafRing;
 
         const lbl = createLabelSprite("TRIAD RIG", "f_triad & f_origin", "#00e5ff");
-        lbl.position.y = 4.6;
+        lbl.position.y = 4.8;
         group.add(lbl);
 
       } else if (st.id === 4) {
-        // Stage 4: Proof Vault Crystal & SHA-256 Blocks
-        const cryGeo = new THREE.OctahedronGeometry(1.5, 0);
+        // Stage 4: Proof Vault Crystal & Orbiting Hash Blocks
+        const cryGeo = new THREE.OctahedronGeometry(1.6, 0);
         const cryMat = new THREE.MeshPhysicalMaterial({
           color: 0x10b981,
           metalness: 0.4,
           roughness: 0.1,
-          transmission: 0.8,
+          transmission: 0.85,
           transparent: true,
-          opacity: 0.9,
+          opacity: 0.95,
           emissive: 0x059669,
-          emissiveIntensity: 0.3
+          emissiveIntensity: 0.4
         });
         const cry = new THREE.Mesh(cryGeo, cryMat);
-        cry.position.y = 2.2;
+        cry.position.y = 2.4;
         group.add(cry);
         group.userData.crystal = cry;
 
+        // Orbiting SHA-256 blocks
+        const blocksGroup = new THREE.Group();
+        for (let i = 0; i < 3; i++) {
+          const bGeo = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+          const bMat = new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true });
+          const block = new THREE.Mesh(bGeo, bMat);
+          const angle = (i * Math.PI * 2) / 3;
+          block.position.set(Math.cos(angle) * 2.2, 2.4, Math.sin(angle) * 2.2);
+          blocksGroup.add(block);
+        }
+        group.add(blocksGroup);
+        group.userData.blocks = blocksGroup;
+
         const lbl = createLabelSprite("PROOF VAULT", "SHA-256 Chained Evidence", "#10b981");
-        lbl.position.y = 4.6;
+        lbl.position.y = 4.8;
         group.add(lbl);
       }
 
@@ -580,30 +674,27 @@
     });
 
     // -------------------------------------------------------------
-    // Data Pipeline & Particle Stream
+    // Data Pipeline & Continuous Particle Streams
     // -------------------------------------------------------------
-    // Catmull-Rom Spline connecting the 5 stages
     const curvePoints = [
-      new THREE.Vector3(-16, 1.8, 0),
-      new THREE.Vector3(-12, 2.8, 0.8),
-      new THREE.Vector3(-8, 1.8, 0),
-      new THREE.Vector3(-4, 2.6, -0.8),
-      new THREE.Vector3(0, 1.8, 0),
-      new THREE.Vector3(4, 2.7, 0.8),
-      new THREE.Vector3(8, 1.8, 0),
-      new THREE.Vector3(12, 2.6, -0.8),
-      new THREE.Vector3(16, 2.2, 0)
+      new THREE.Vector3(-18, 2.0, 0),
+      new THREE.Vector3(-13.5, 3.0, 0.8),
+      new THREE.Vector3(-9, 2.0, 0),
+      new THREE.Vector3(-4.5, 2.8, -0.8),
+      new THREE.Vector3(0, 2.0, 0),
+      new THREE.Vector3(4.5, 2.9, 0.8),
+      new THREE.Vector3(9, 2.0, 0),
+      new THREE.Vector3(13.5, 2.8, -0.8),
+      new THREE.Vector3(18, 2.4, 0)
     ];
     const pipeCurve = new THREE.CatmullRomCurve3(curvePoints);
 
-    // Render Pipeline Path Line
-    const tubeGeo = new THREE.TubeGeometry(pipeCurve, 120, 0.08, 8, false);
-    const tubeMat = new THREE.MeshBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.6 });
+    const tubeGeo = new THREE.TubeGeometry(pipeCurve, 140, 0.08, 8, false);
+    const tubeMat = new THREE.MeshBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.65 });
     const tube = new THREE.Mesh(tubeGeo, tubeMat);
     scene.add(tube);
 
-    // Flowing Energy Packets
-    const particleCount = 75;
+    const particleCount = 80;
     const packetGeo = new THREE.BufferGeometry();
     const packetPos = new Float32Array(particleCount * 3);
     const packetOffsets = [];
@@ -618,13 +709,71 @@
 
     const packetMat = new THREE.PointsMaterial({
       color: 0x00e5ff,
-      size: 0.45,
+      size: 0.5,
       transparent: true,
       opacity: 0.9,
       blending: THREE.AdditiveBlending
     });
     const packetParticles = new THREE.Points(packetGeo, packetMat);
     scene.add(packetParticles);
+
+    // Simulated Active Exploit Packet (Interactive)
+    const simGeo = new THREE.SphereGeometry(0.4, 16, 16);
+    const simMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+    const simMesh = new THREE.Mesh(simGeo, simMat);
+    simMesh.visible = false;
+    scene.add(simMesh);
+
+    // -------------------------------------------------------------
+    // Interactive Simulation Engine
+    // -------------------------------------------------------------
+    let simMode = null; // "valid" | "noise"
+    let simProgress = 0;
+    const simBanner = document.getElementById("sim-banner");
+    const simText = document.getElementById("sim-status-text");
+    const simDot = document.getElementById("sim-status-dot");
+
+    function runSimulation(mode) {
+      simMode = mode;
+      simProgress = 0;
+      simMesh.visible = true;
+      simBanner.classList.add("active");
+
+      if (mode === "valid") {
+        simMat.color.setHex(0x10b981);
+        simDot.style.background = "#10b981";
+        simDot.style.boxShadow = "0 0 10px #10b981";
+        simText.innerText = "[SIMULATION] Valid Exploit Claim: Ingesting into The Cage...";
+      } else {
+        simMat.color.setHex(0xf59e0b);
+        simDot.style.background = "#f59e0b";
+        simDot.style.boxShadow = "0 0 10px #f59e0b";
+        simText.innerText = "[SIMULATION] Low-Signal Noise (Missing CSP): Analyzing...";
+      }
+    }
+
+    document.getElementById("btn-sim-valid").addEventListener("click", () => runSimulation("valid"));
+    document.getElementById("btn-sim-noise").addEventListener("click", () => runSimulation("noise"));
+
+    // -------------------------------------------------------------
+    // Guided Tour Controller
+    // -------------------------------------------------------------
+    let tourActive = false;
+    let tourStep = 0;
+    let tourTimer = 0;
+    const tourBtn = document.getElementById("btn-tour");
+
+    tourBtn.addEventListener("click", () => {
+      tourActive = !tourActive;
+      tourBtn.classList.toggle("active", tourActive);
+      if (tourActive) {
+        tourStep = 0;
+        tourTimer = 0;
+        focusStage(0);
+      } else {
+        focusStage("overview");
+      }
+    });
 
     // -------------------------------------------------------------
     // Interaction & Raycasting
@@ -692,19 +841,18 @@
       if (activeBtn) activeBtn.classList.add("active");
 
       if (stageIndex === "overview") {
-        targetCamPos.set(0, 18, 34);
-        targetTarget.set(0, 1.5, 0);
+        targetCamPos.set(0, 18, 36);
+        targetTarget.set(0, 1.8, 0);
         updateInspector(stageData[3]);
       } else {
         const node = stageData[stageIndex];
         updateInspector(node);
         targetCamPos.set(node.x, 6, 12);
-        targetTarget.set(node.x, 1.8, 0);
+        targetTarget.set(node.x, 2.0, 0);
       }
       isTransitioning = true;
     }
 
-    // Button Controls
     document.querySelectorAll(".stage-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         focusStage(e.target.dataset.stage);
@@ -721,6 +869,14 @@
       focusStage("overview");
     });
 
+    document.getElementById("btn-view-blueprint").addEventListener("click", () => {
+      autoRotate = false;
+      autoBtn.classList.remove("active");
+      targetCamPos.set(0, 48, 0.1);
+      targetTarget.set(0, 0, 0);
+      isTransitioning = true;
+    });
+
     window.addEventListener("resize", () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
@@ -733,16 +889,19 @@
     const urlParams = new URLSearchParams(window.location.search);
     const isHero = urlParams.get("hero") === "1";
     if (isHero) {
-      document.querySelectorAll(".header-bar, .controls-nav, .stage-selector, .inspector-panel, .hint-bar")
+      document.querySelectorAll(".top-bar, .stage-nav, .inspector-panel, .hint-bar, .sim-banner")
         .forEach(el => el.style.display = "none");
     }
 
     function updateSceneAt(time, delta) {
-      // Stage Node Animations
       stageNodes.forEach((node) => {
         if (node.userData.rotor) {
           node.userData.rotor.rotation.x = time * 1.5;
           node.userData.rotor.rotation.y = time * 2.0;
+        }
+        if (node.userData.core) {
+          const s = 1.0 + Math.sin(time * 4) * 0.1;
+          node.userData.core.scale.set(s, s, s);
         }
         if (node.userData.ring) {
           node.userData.ring.rotation.z = time * 2.5;
@@ -755,16 +914,19 @@
         }
         if (node.userData.crystal) {
           node.userData.crystal.rotation.y = time * 1.5;
-          node.userData.crystal.position.y = 2.2 + Math.sin(time * 2.5) * 0.15;
+          node.userData.crystal.position.y = 2.4 + Math.sin(time * 2.5) * 0.15;
+        }
+        if (node.userData.blocks) {
+          node.userData.blocks.rotation.y = -time * 1.2;
         }
         if (node.userData.lasers) {
           node.userData.lasers.children.forEach((b, idx) => {
-            b.scale.y = 1 + Math.sin(time * 6 + idx) * 0.2;
+            b.scale.y = 1 + Math.sin(time * 6 + idx) * 0.22;
           });
         }
       });
 
-      // Flowing Energy Packets
+      // Flowing background particle stream
       const positions = packetParticles.geometry.attributes.position.array;
       for (let i = 0; i < particleCount; i++) {
         const offset = (packetOffsets[i] + time * 0.25) % 1.0;
@@ -774,6 +936,51 @@
         positions[i * 3 + 2] = pt.z;
       }
       packetParticles.geometry.attributes.position.needsUpdate = true;
+
+      // Handle Interactive Exploit Simulation Movement
+      if (simMode) {
+        simProgress += delta * 0.28;
+        if (simMode === "valid") {
+          if (simProgress >= 1.0) {
+            simProgress = 1.0;
+            simText.innerText = "[VERDICT: CONFIRMED] Target Canary Proven Across Trust Boundary! SHA-256 Block Minted.";
+            simDot.style.background = "#10b981";
+            setTimeout(() => { simBanner.classList.remove("active"); simMesh.visible = false; simMode = null; }, 3000);
+          } else {
+            const pt = pipeCurve.getPoint(simProgress);
+            simMesh.position.copy(pt);
+            if (simProgress < 0.25) simText.innerText = "Stage 1: Passed Scope Gate (In-Scope Target)";
+            else if (simProgress < 0.50) simText.innerText = "Stage 2: Passed 143 Noise Gate (Not in Noise Catalog)";
+            else if (simProgress < 0.75) simText.innerText = "Stage 3: Triad Evaluating Controls (P, N, T) + Dual Origin Check";
+            else simText.innerText = "Stage 4: Cryptographic Vault Minting SHA-256 Proof Record";
+          }
+        } else if (simMode === "noise") {
+          if (simProgress >= 0.5) {
+            // Divert packet downward into the abyss
+            simMesh.position.x = 0;
+            simMesh.position.y -= delta * 6;
+            simText.innerText = "[VERDICT: SUPPRESSED] Matched Noise Rule #32: Missing CSP Header. Triage noise prevented!";
+            simDot.style.background = "#f43f5e";
+            if (simMesh.position.y < -10) {
+              setTimeout(() => { simBanner.classList.remove("active"); simMesh.visible = false; simMode = null; }, 2000);
+            }
+          } else {
+            const pt = pipeCurve.getPoint(simProgress);
+            simMesh.position.copy(pt);
+            simText.innerText = "Stage 2: Evaluating Claim Against 143 Bugcrowd/HackerOne Rules...";
+          }
+        }
+      }
+
+      // Handle Guided Tour Progress
+      if (tourActive) {
+        tourTimer += delta;
+        if (tourTimer > 4.5) {
+          tourTimer = 0;
+          tourStep = (tourStep + 1) % 5;
+          focusStage(tourStep);
+        }
+      }
     }
 
     if (urlParams.has("time")) {
@@ -783,15 +990,13 @@
       camera.updateProjectionMatrix();
 
       updateSceneAt(fixedTime, 0.033);
-      // Subtle 3D isometric parallax swing
       const swingAngle = Math.sin(fixedTime * Math.PI * 2 / 3.0) * 0.18;
       camera.position.x = Math.sin(swingAngle) * 34;
       camera.position.z = Math.cos(swingAngle) * 34;
       camera.position.y = 18 + Math.cos(fixedTime * Math.PI * 2 / 3.0) * 1.5;
-      camera.lookAt(0, 1.5, 0);
+      camera.lookAt(0, 1.8, 0);
       renderer.render(scene, camera);
 
-      // Export frame directly via dataURL for headless capture
       const dataUrl = renderer.domElement.toDataURL("image/png");
       const holder = document.createElement("div");
       holder.id = "frame-data";
@@ -813,9 +1018,9 @@
             isTransitioning = false;
           }
         } else if (autoRotate) {
-          controls.target.set(0, 1.5, 0);
-          camera.position.x = Math.sin(time * 0.12) * 34;
-          camera.position.z = Math.cos(time * 0.12) * 34;
+          controls.target.set(0, 1.8, 0);
+          camera.position.x = Math.sin(time * 0.12) * 36;
+          camera.position.z = Math.cos(time * 0.12) * 36;
         }
 
         controls.update();
