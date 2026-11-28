@@ -84,10 +84,16 @@ pub fn evaluate(
 
     let test_fp = fingerprint(&test_body);
     if test_fp == neg_fp {
+        if !reached_origin(&neg_meta.headers, origin_markers) {
+            return Ok(make("UNRESOLVED", "negative control blocked at edge/WAF, did not reach origin"));
+        }
         return Ok(make("DISPROVEN", "test response identical to negative control"));
     }
 
     if test_meta.status == neg_meta.status && test_meta.status != pos_meta.status {
+        if !reached_origin(&neg_meta.headers, origin_markers) {
+            return Ok(make("UNRESOLVED", "negative control blocked at edge/WAF, did not reach origin"));
+        }
         return Ok(make("DISPROVEN", &format!(
             "test status {} matches negative control, differs from positive {}",
             test_meta.status, pos_meta.status
@@ -110,4 +116,33 @@ pub fn evaluate(
     }
 
     Ok(make("UNRESOLVED", "ambiguous response: does not match positive or negative control"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashMap;
+
+    #[test]
+    fn test_reached_origin_empty_markers_always_true() {
+        let headers = HashMap::new();
+        let markers: Vec<String> = vec![];
+        assert!(reached_origin(&headers, &markers));
+    }
+
+    #[test]
+    fn test_reached_origin_with_marker_present() {
+        let mut headers = HashMap::new();
+        headers.insert("X-Backend-Server".to_string(), "app-worker-01".to_string());
+        let markers = vec!["x-backend".to_string()];
+        assert!(reached_origin(&headers, &markers));
+    }
+
+    #[test]
+    fn test_reached_origin_blocked_at_waf() {
+        let mut headers = HashMap::new();
+        headers.insert("Server".to_string(), "cloudflare".to_string());
+        let markers = vec!["x-backend-server".to_string(), "x-origin-id".to_string()];
+        assert!(!reached_origin(&headers, &markers));
+    }
 }
