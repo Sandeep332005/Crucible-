@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <a href="https://sandeep332005.github.io/Crucible-/3d-cage.html"><b>🎮 Launch Live 3D WebGL Explorer</b></a> &bull;
   <a href="#the-cage-architecture">The Cage Architecture</a> &bull;
   <a href="#interactive-demo">Interactive Demo</a> &bull;
   <a href="#live-benchmark-results">crAPI Benchmark</a> &bull;
@@ -29,7 +30,11 @@
 ---
 
 <p align="center">
-  <img src="assets/crucible-cage-architecture.png" alt="Crucible Cage Architecture" width="100%">
+  <a href="https://sandeep332005.github.io/Crucible-/3d-cage.html" title="Click to launch interactive 3D WebGL scene">
+    <img src="assets/crucible-cage-3d.gif" alt="Crucible 3D Cage Architecture Animation" width="100%">
+  </a>
+  <br>
+  <sub><i>▲ Continuous 3D isometric simulation of The Cage. <b><a href="https://sandeep332005.github.io/Crucible-/3d-cage.html">Click here to launch the 360° Interactive Three.js 3D Explorer</a></b>.</i></sub>
 </p>
 
 ---

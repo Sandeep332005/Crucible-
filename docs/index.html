@@ -9,7 +9,12 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'SF Mono',Consolas,'Courier New',monospace;background:var(--bg);color:var(--text);padding:32px;max-width:1200px;margin:0 auto}
 h1{font-size:24px;font-weight:700;margin-bottom:4px}
-.sub{color:var(--dim);font-size:13px;margin-bottom:32px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:20px}
+.nav-3d{background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.25);border-radius:8px;padding:12px 18px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:center}
+.nav-3d-text{color:#00e5ff;font-weight:700;font-size:13px}
+.nav-3d-sub{color:var(--dim);font-size:11px;margin-top:2px}
+.nav-3d-btn{background:#00e5ff;color:#050811;padding:8px 16px;border-radius:6px;font-weight:700;text-decoration:none;font-size:11px;letter-spacing:0.5px;transition:opacity 0.2s}
+.nav-3d-btn:hover{opacity:0.85}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
 .metric{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;text-align:center}
 .metric .value{font-size:36px;font-weight:700;line-height:1.2}
@@ -53,6 +58,14 @@ footer{margin-top:48px;text-align:center;color:var(--dim);font-size:11px}
 <body>
 <h1>Crucible Benchmark Report</h1>
 <div class="sub">Target: OWASP crAPI (Docker) &nbsp;|&nbsp; Session: 0426b1ab &nbsp;|&nbsp; 2026-11-28T14:23Z &nbsp;|&nbsp; 37 operations &nbsp;|&nbsp; 7 domains tested</div>
+
+<div class="nav-3d">
+  <div>
+    <div class="nav-3d-text">&#10024; Launch Interactive 3D Cage Architecture Explorer</div>
+    <div class="nav-3d-sub">Orbit, zoom, and inspect all 5 verification stages, laser gates, and particle pipelines in full WebGL 3D</div>
+  </div>
+  <a href="3d-cage.html" class="nav-3d-btn">Open 3D Scene &rarr;</a>
+</div>
 
 <div class="grid">
   <div class="metric pass"><div class="value">100%</div><div class="label">Precision</div></div>
