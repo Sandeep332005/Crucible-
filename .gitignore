@@ -1,0 +1,29 @@
+# Build artifacts
+/target
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Tokens and secrets
+benchmark/.owner_token
+benchmark/.attacker_token
+benchmark/*.token
+*.token
+
+# Evidence store (local data)
+.crucible/
+
+# Docker
+benchmark/docker-compose.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
