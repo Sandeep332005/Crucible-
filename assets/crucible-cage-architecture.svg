@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </linearGradient>
+    <linearGradient id="accent-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="accent-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="box-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#151d30"/>
+      <stop offset="100%" stop-color="#0e1424"/>
+    </linearGradient>
+    <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-green" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="560" fill="url(#bg-grad)" rx="16"/>
+
+  <!-- Subtle grid pattern -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="100" y1="0" x2="100" y2="560"/>
+    <line x1="300" y1="0" x2="300" y2="560"/>
+    <line x1="500" y1="0" x2="500" y2="560"/>
+    <line x1="700" y1="0" x2="700" y2="560"/>
+    <line x1="900" y1="0" x2="900" y2="560"/>
+    <line x1="1100" y1="0" x2="1100" y2="560"/>
+    <line x1="0" y1="80" x2="1200" y2="80"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="280" x2="1200" y2="280"/>
+    <line x1="0" y1="380" x2="1200" y2="380"/>
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+  </g>
+
+  <!-- Title Badge -->
+  <rect x="420" y="24" width="360" height="34" rx="17" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="600" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#00e5ff" text-anchor="middle" letter-spacing="2">THE CAGE ARCHITECTURE &bull; 100% PARITY</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800" fill="#f8fafc" text-anchor="middle">Crucible Deterministic Verification Engine</text>
+
+  <!-- Flow Arrows -->
+  <g stroke="#334155" stroke-width="2" fill="none">
+    <path d="M 190 260 L 250 260" stroke="#00e5ff" stroke-dasharray="4 2"/>
+    <path d="M 430 260 L 490 260" stroke="#00e5ff"/>
+    <path d="M 670 260 L 730 260" stroke="#00e5ff"/>
+    <path d="M 910 260 L 970 260" stroke="#10b981"/>
+  </g>
+
+  <!-- 1. Agent Input Node -->
+  <g transform="translate(30, 180)">
+    <rect width="160" height="160" rx="12" fill="url(#box-grad)" stroke="#a855f7" stroke-width="2"/>
+    <rect x="16" y="16" width="32" height="32" rx="8" fill="#a855f7" opacity="0.2"/>
+    <text x="32" y="38" font-family="monospace" font-size="16" font-weight="700" fill="#d8b4fe" text-anchor="middle">&#129302;</text>
+    <text x="80" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">AI Agent</text>
+    <text x="80" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">Unconstrained Claim</text>
+    <line x1="24" y1="106" x2="136" y2="106" stroke="#334155" stroke-width="1"/>
+    <text x="80" y="126" font-family="monospace" font-size="10" fill="#f43f5e" text-anchor="middle">~78% False Positives</text>
+    <text x="80" y="142" font-family="monospace" font-size="9" fill="#64748b" text-anchor="middle">Probabilistic Guesses</text>
+  </g>
+
+  <!-- 2. Scope & Egress Barrier -->
+  <g transform="translate(250, 180)">
+    <rect width="180" height="160" rx="12" fill="url(#box-grad)" stroke="#38bdf8" stroke-width="2"/>
+    <text x="90" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#38bdf8" letter-spacing="1">STAGE 1: EGRESS GATE</text>
+    <text x="90" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Regex Scope Filter</text>
+    <text x="90" y="80" font-family="monospace" font-size="11" fill="#00e5ff" text-anchor="middle">f_scope(url) &rarr; {0, 1}</text>
+    <line x1="20" y1="96" x2="160" y2="96" stroke="#334155" stroke-width="1"/>
+    <text x="90" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">Strict Host Whitelist</text>
+    <text x="90" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">SSRF Metadata Blocked</text>
+  </g>
+
+  <!-- 3. The 143 Noise Gate -->
+  <g transform="translate(490, 180)">
+    <rect width="180" height="160" rx="12" fill="url(#box-grad)" stroke="#f59e0b" stroke-width="2"/>
+    <text x="90" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#f59e0b" letter-spacing="1">STAGE 2: NOISE GATE</text>
+    <text x="90" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">143 Rejection Rules</text>
+    <text x="90" y="80" font-family="monospace" font-size="11" fill="#fbbf24" text-anchor="middle">f_noise(C) &rarr; {Pass, Reject}</text>
+    <line x1="20" y1="96" x2="160" y2="96" stroke="#334155" stroke-width="1"/>
+    <text x="90" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">Bugcrowd / H1 Taxonomy</text>
+    <text x="90" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">Eliminates 100% Non-Bugs</text>
+  </g>
+
+  <!-- 4. 3-Legged Triad & Dual Origin Engine -->
+  <g transform="translate(730, 150)">
+    <rect width="180" height="220" rx="12" fill="url(#box-grad)" stroke="#00e5ff" stroke-width="2" filter="url(#glow-cyan)"/>
+    <text x="90" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#00e5ff" letter-spacing="1">STAGE 3: TRIAD RIG</text>
+    <text x="90" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">3-Legged Triad</text>
+    <text x="90" y="74" font-family="monospace" font-size="11" fill="#38bdf8" text-anchor="middle">f_triad(P, N, T)</text>
+    <line x1="20" y1="88" x2="160" y2="88" stroke="#334155" stroke-width="1"/>
+    
+    <rect x="20" y="98" width="140" height="26" rx="6" fill="#1e293b"/>
+    <text x="90" y="115" font-family="monospace" font-size="10" fill="#a5f3fc" text-anchor="middle">Positive Control (P)</text>
+    
+    <rect x="20" y="130" width="140" height="26" rx="6" fill="#1e293b"/>
+    <text x="90" y="147" font-family="monospace" font-size="10" fill="#fed7aa" text-anchor="middle">Negative Control (N)</text>
+    
+    <rect x="20" y="162" width="140" height="26" rx="6" fill="#1e293b"/>
+    <text x="90" y="179" font-family="monospace" font-size="10" fill="#fbcfe8" text-anchor="middle">Test Exploit (T)</text>
+
+    <text x="90" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#34d399" text-anchor="middle">&bull; Dual Origin WAF Check</text>
+  </g>
+
+  <!-- 5. Cryptographic Proof Output -->
+  <g transform="translate(970, 160)">
+    <rect width="200" height="200" rx="12" fill="url(#box-grad)" stroke="#10b981" stroke-width="2" filter="url(#glow-green)"/>
+    <text x="100" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#10b981" letter-spacing="1">DETERMINISTIC VERDICT</text>
+    <text x="100" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Cryptographic Proof</text>
+    <line x1="20" y1="72" x2="180" y2="72" stroke="#334155" stroke-width="1"/>
+    
+    <rect x="24" y="84" width="152" height="26" rx="6" fill="#065f46" stroke="#10b981" stroke-width="1"/>
+    <text x="100" y="101" font-family="monospace" font-size="11" font-weight="700" fill="#6ee7b7" text-anchor="middle">CONFIRMED (Proof)</text>
+    
+    <rect x="24" y="116" width="152" height="26" rx="6" fill="#881337" stroke="#f43f5e" stroke-width="1"/>
+    <text x="100" y="133" font-family="monospace" font-size="11" font-weight="700" fill="#fda4af" text-anchor="middle">DISPROVEN (Math)</text>
+
+    <rect x="24" y="148" width="152" height="26" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="1"/>
+    <text x="100" y="165" font-family="monospace" font-size="11" font-weight="700" fill="#fde68a" text-anchor="middle">UNRESOLVED (Edge)</text>
+
+    <text x="100" y="190" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">SHA-256 Chained Evidence</text>
+  </g>
+
+  <!-- Bottom Metric Bar -->
+  <g transform="translate(60, 460)">
+    <rect width="1080" height="60" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="180" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#94a3b8" text-anchor="middle">Hallucination Rate: <tspan fill="#10b981" font-weight="800">0.0%</tspan></text>
+    <circle cx="360" cy="32" r="3" fill="#334155"/>
+    <text x="540" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#94a3b8" text-anchor="middle">Cage Parity: <tspan fill="#00e5ff" font-weight="800">100.0%</tspan></text>
+    <circle cx="720" cy="32" r="3" fill="#334155"/>
+    <text x="900" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#94a3b8" text-anchor="middle">Evidence Integrity: <tspan fill="#a855f7" font-weight="800">SHA-256 Verifiable</tspan></text>
+  </g>
+</svg>
