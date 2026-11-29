@@ -302,21 +302,36 @@ The generated artifact bundles:
 
 ---
 
-## MCP Server Integration
+## Use as MCP Server
 
-Crucible natively exposes its verification engine over the Model Context Protocol (stdio):
+Install from PyPI:
+
+```bash
+pip install crucible-verify
+```
+
+Add to your MCP client config (`claude_desktop_config.json`, `.claude/settings.json`, etc.):
 
 ```json
 {
   "mcpServers": {
     "crucible": {
       "command": "python3",
-      "args": ["-m", "crucible_mcp.server"],
-      "cwd": "/path/to/crucible/src"
+      "args": ["-m", "crucible_mcp.server"]
     }
   }
 }
 ```
+
+**Config file locations:**
+| Client | Path |
+|--------|------|
+| Claude Desktop | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| Claude Code | `.claude/settings.json` (project) or `~/.claude/settings.json` (global) |
+| Cursor | `.cursor/mcp.json` |
+| Windsurf | `~/.codeium/windsurf/mcp_config.json` |
+
+**Registry:** [`io.github.Sandeep332005/crucible`](https://registry.modelcontextprotocol.io)
 
 ### Available MCP Tools
 
