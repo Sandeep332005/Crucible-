@@ -1,4 +1,4 @@
-<!-- mcp-name: io.github.sandeep332005/crucible -->
+<!-- mcp-name: io.github.Sandeep332005/crucible -->
 
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
