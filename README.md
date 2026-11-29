@@ -1,8 +1,11 @@
+<!-- mcp-name: io.github.sandeep332005/crucible -->
+
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/MCP-Model_Context_Protocol-blueviolet?style=for-the-badge" alt="MCP">
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/pypi/v/crucible-mcp?style=for-the-badge&color=blue" alt="PyPI">
   <br>
   <img src="https://img.shields.io/badge/Cage%20Parity-100.0%25-00e5ff?style=for-the-badge" alt="Cage Parity">
   <img src="https://img.shields.io/badge/Tests-66%20Passed-10b981?style=for-the-badge" alt="Tests">

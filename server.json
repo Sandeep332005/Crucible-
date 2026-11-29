@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sandeep332005/crucible",
+  "title": "Crucible",
+  "description": "Deterministic AI security verification harness with cryptographic evidence chains.",
+  "repository": {
+    "url": "https://github.com/Sandeep332005/Crucible-",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "crucible-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtime": "python",
+      "runtimeArgs": ["-m", "crucible_mcp.server"]
+    }
+  ]
+}
