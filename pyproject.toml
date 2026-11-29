@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "crucible-mcp"
+name = "crucible-verify"
 version = "0.1.0"
 description = "Deterministic AI security verification MCP server with cryptographic evidence chains"
 readme = "README.md"

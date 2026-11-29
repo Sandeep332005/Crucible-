@@ -11,7 +11,7 @@
   "packages": [
     {
       "registryType": "pypi",
-      "identifier": "crucible-mcp",
+      "identifier": "crucible-verify",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"
